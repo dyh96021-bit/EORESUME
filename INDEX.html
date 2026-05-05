@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>이력서 — 한동윤</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080808;
+    --surface: #111;
+    --border: #1e1e1e;
+    --text: #f0f0f0;
+    --muted: #555;
+    --green: #00f29d;
+    --green-dim: rgba(0,242,157,0.08);
+    --green-border: rgba(0,242,157,0.25);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 300;
+    line-height: 1.8;
+  }
+
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(8,8,8,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 48px;
+  }
+
+  .nav-brand {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--green);
+    letter-spacing: -0.03em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+
+  .nav-links a:hover { color: var(--green); }
+
+  .hero {
+    min-height: 100vh;
+    padding: 120px 48px 80px;
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+  }
+
+  .hero-inner { width: 100%; }
+
+  .eyebrow {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .eyebrow::after {
+    content: '';
+    width: 28px; height: 1px;
+    background: var(--green);
+    opacity: 0.5;
+  }
+
+  .hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(42px, 7vw, 80px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 40px;
+  }
+
+  .hero h1 .g { color: var(--green); display: inline; }
+  .hero h1 .w { color: var(--text); display: block; }
+
+  .hero-desc {
+    font-size: 16px;
+    color: #888;
+    max-width: 520px;
+    line-height: 1.8;
+    margin-bottom: 56px;
+    word-break: keep-all;
+  }
+
+  .hero-meta {
+    display: flex;
+    border: 1px solid var(--border);
+  }
+
+  .meta-item {
+    flex: 1;
+    padding: 20px 24px;
+    border-right: 1px solid var(--border);
+  }
+
+  .meta-item:last-child { border-right: none; }
+
+  .meta-item label {
+    display: block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .meta-item span {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .meta-item a {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--green);
+    text-decoration: none;
+  }
+
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 48px 120px;
+  }
+
+  /* ── Section ── */
+  .r-section {
+    padding: 80px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .r-header {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    margin-bottom: 48px;
+    align-items: start;
+  }
+
+  .r-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--green);
+    padding-top: 4px;
+  }
+
+  .r-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    word-break: keep-all;
+  }
+
+  .r-body { padding-left: 72px; }
+
+  /* ── Table ── */
+  .r-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 8px;
+  }
+
+  .r-table th {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: left;
+    padding: 0 0 16px 0;
+    border-bottom: 1px solid var(--border);
+    font-weight: 400;
+  }
+
+  .r-table th + th { padding-left: 28px; }
+
+  .r-table td {
+    font-size: 14px;
+    color: #c0c0c0;
+    padding: 20px 0 0 0;
+    vertical-align: top;
+    line-height: 1.7;
+    word-break: keep-all;
+  }
+
+  .r-table td + td { padding-left: 28px; }
+
+  .r-table tr + tr td {
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding-top: 20px;
+  }
+
+  .r-table .period {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+    min-width: 170px;
+    padding-top: 3px;
+  }
+
+  .r-table .main-text {
+    color: var(--text);
+    font-weight: 400;
+    font-size: 15px;
+  }
+
+  .r-table .sub-text {
+    font-size: 12px;
+    color: #666;
+    margin-top: 4px;
+  }
+
+  .r-table .org-text {
+    font-size: 13px;
+    color: #aaa;
+    line-height: 1.5;
+  }
+
+  .r-table .score {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    color: var(--green);
+    white-space: nowrap;
+  }
+
+  /* ── Skill grid ── */
+  .skill-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-bottom: 36px;
+  }
+
+  .skill-item {
+    background: var(--bg);
+    padding: 22px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .skill-name {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.5;
+    word-break: keep-all;
+  }
+
+  .skill-detail {
+    font-size: 12px;
+    color: #666;
+    margin-top: 5px;
+    line-height: 1.5;
+    word-break: keep-all;
+  }
+
+  .skill-level {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--green);
+    border: 1px solid var(--green-border);
+    padding: 4px 10px;
+    white-space: nowrap;
+  }
+
+  .skill-level.mid {
+    color: #888;
+    border-color: rgba(255,255,255,0.1);
+  }
+
+  /* ── Tag row ── */
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 24px 0;
+  }
+
+  .tag {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border: 1px solid var(--green-border);
+    color: var(--green);
+  }
+
+  /* ── Divider ── */
+  .divider {
+    width: 32px;
+    height: 2px;
+    background: var(--green);
+    opacity: 0.35;
+    margin: 32px 0;
+  }
+
+  /* ── Contact row ── */
+  .contact-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-bottom: 32px;
+  }
+
+  .contact-item {
+    background: var(--bg);
+    padding: 18px 22px;
+  }
+
+  .contact-item label {
+    display: block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .contact-item span, .contact-item a {
+    font-size: 13px;
+    color: var(--text);
+    text-decoration: none;
+    word-break: break-all;
+  }
+
+  .contact-item a { color: var(--green); }
+
+  /* ── Military ── */
+  .military-box {
+    border: 1px solid var(--border);
+    padding: 20px 24px;
+    display: flex;
+    gap: 48px;
+    align-items: center;
+  }
+
+  .military-box .m-item label {
+    display: block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .military-box .m-item span {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 36px 48px;
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer p {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+
+  footer a {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    color: var(--green);
+    text-decoration: none;
+  }
+
+  @media (max-width: 640px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 20px 60px; }
+    main { padding: 0 20px 80px; }
+    .hero-meta { flex-direction: column; }
+    .meta-item { border-right: none; border-bottom: 1px solid var(--border); }
+    .meta-item:last-child { border-bottom: none; }
+    .r-header { grid-template-columns: 1fr; gap: 8px; }
+    .r-body { padding-left: 0; }
+    .skill-grid { grid-template-columns: 1fr; }
+    .contact-row { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 12px; padding: 28px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-brand">EO</span>
+  <ul class="nav-links">
+    <li><a href="#education">학력</a></li>
+    <li><a href="#career">경력</a></li>
+    <li><a href="#cert">자격</a></li>
+    <li><a href="#skills">역량</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">Resume · 2026</p>
+    <h1>
+      <span class="w">한동윤</span>
+      <span class="w"><span class="g">Producer</span> Applicant</span>
+    </h1>
+    <p class="hero-desc">산업심리학 전공 · 저널리즘 대학원 재학<br>제작 환경을 스스로 설계하는 프로듀서 지망생</p>
+    <div class="hero-meta">
+      <div class="meta-item">
+        <label>생년월일</label>
+        <span>1996.02.18</span>
+      </div>
+      <div class="meta-item">
+        <label>연락처</label>
+        <span>010-2425-6797</span>
+      </div>
+      <div class="meta-item">
+        <label>이메일</label>
+        <a href="mailto:brightyoon_aver@naver.com">brightyoon_aver@naver.com</a>
+      </div>
+      <div class="meta-item">
+        <label>포트폴리오</label>
+        <a href="https://brightyoonportfolio.netlify.app/" target="_blank">brightyoonportfolio →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main>
+
+  <!-- 학력 -->
+  <section class="r-section" id="education">
+    <div class="r-header">
+      <span class="r-num">01</span>
+      <h2 class="r-title">학력사항</h2>
+    </div>
+    <div class="r-body">
+      <table class="r-table">
+        <thead>
+          <tr>
+            <th>기간</th>
+            <th>학교 / 학과</th>
+            <th style="text-align:right; padding-left:28px;">학점</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="period">2025.09 –</td>
+            <td>
+              <div class="main-text">세명대학교 저널리즘 대학원</div>
+              <div class="sub-text">저널리즘학 · 재학중</div>
+            </td>
+            <td class="score" style="text-align:right;">3.94 / 4.5</td>
+          </tr>
+          <tr>
+            <td class="period">2015.03 – 2019.02</td>
+            <td>
+              <div class="main-text">광운대학교</div>
+              <div class="sub-text">산업심리학과 · 졸업</div>
+            </td>
+            <td class="score" style="text-align:right;">3.55 / 4.5</td>
+          </tr>
+          <tr>
+            <td class="period">2012.03 – 2015.02</td>
+            <td>
+              <div class="main-text">서울 대진고등학교</div>
+              <div class="sub-text">인문계 · 졸업</div>
+            </td>
+            <td class="score" style="text-align:right; color: var(--muted);">–</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 경력 및 활동 -->
+  <section class="r-section" id="career">
+    <div class="r-header">
+      <span class="r-num">02</span>
+      <h2 class="r-title">경력 및 활동사항</h2>
+    </div>
+    <div class="r-body">
+      <table class="r-table">
+        <thead>
+          <tr>
+            <th>기간</th>
+            <th>내용</th>
+            <th style="padding-left:28px;">기관</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="period">2021.11 – 2025.08</td>
+            <td>
+              <div class="main-text">구매관리팀</div>
+              <div class="sub-text">3년 9개월</div>
+            </td>
+            <td><div class="org-text">㈜ 한섬</div></td>
+          </tr>
+          <tr>
+            <td class="period">2025.12 – 2026.03</td>
+            <td>
+              <div class="main-text">SBS 데이터 사이언스와<br>저널리즘 아카데미 4기</div>
+              <div class="sub-text">데이터 저널리즘 · 인터랙티브 뉴스 제작</div>
+            </td>
+            <td>
+              <div class="org-text">전파진흥원<br>방송기자협회 / SBS</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="period">2021.08</td>
+            <td>
+              <div class="main-text">청년 인턴</div>
+            </td>
+            <td><div class="org-text">IBK 중소기업은행</div></td>
+          </tr>
+          <tr>
+            <td class="period">2016.02 – 2017.02</td>
+            <td>
+              <div class="main-text">KWBC 제작국원</div>
+              <div class="sub-text">콘텐츠 기획 · 제작</div>
+            </td>
+            <td><div class="org-text">광운대학교 방송국</div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 어학 & 자격증 -->
+  <section class="r-section" id="cert">
+    <div class="r-header">
+      <span class="r-num">03</span>
+      <h2 class="r-title">어학 · 자격증</h2>
+    </div>
+    <div class="r-body">
+
+      <table class="r-table" style="margin-bottom: 44px;">
+        <thead>
+          <tr>
+            <th>취득일</th>
+            <th>시험</th>
+            <th style="text-align:right; padding-left:28px;">점수 / 등급</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="period">2026.02.28</td>
+            <td class="main-text">TOEIC</td>
+            <td class="score" style="text-align:right;">860</td>
+          </tr>
+          <tr>
+            <td class="period">2024.05.03</td>
+            <td class="main-text">OPIc</td>
+            <td class="score" style="text-align:right;">IM 2</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <table class="r-table">
+        <thead>
+          <tr>
+            <th>취득일</th>
+            <th>자격증</th>
+            <th style="padding-left:28px;">발행처</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="period">2026.03.06</td>
+            <td>
+              <div class="main-text">데이터분석준전문가</div>
+              <div class="sub-text">ADsP</div>
+            </td>
+            <td><div class="org-text">한국데이터산업진흥원</div></td>
+          </tr>
+          <tr>
+            <td class="period">2026.01.01</td>
+            <td>
+              <div class="main-text">KBS 한국어능력시험</div>
+              <div class="sub-text">3등급</div>
+            </td>
+            <td><div class="org-text">KBS 한국어진흥원</div></td>
+          </tr>
+          <tr>
+            <td class="period">2020.08.08</td>
+            <td>
+              <div class="main-text">한국사능력검정</div>
+              <div class="sub-text">3급</div>
+            </td>
+            <td><div class="org-text">국사편찬위원회</div></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="divider"></div>
+
+      <div class="military-box">
+        <div class="m-item">
+          <label>복무기간</label>
+          <span>2019.03 – 2021.06</span>
+        </div>
+        <div class="m-item">
+          <label>군별 / 계급</label>
+          <span>육군 / 중위</span>
+        </div>
+        <div class="m-item">
+          <label>병역 상태</label>
+          <span>병역 필</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 역량 -->
+  <section class="r-section" id="skills">
+    <div class="r-header">
+      <span class="r-num">04</span>
+      <h2 class="r-title">프로그램 · AI 활용 역량</h2>
+    </div>
+    <div class="r-body">
+
+      <div class="skill-grid">
+        <div class="skill-item">
+          <div>
+            <div class="skill-name">OA (Word / Excel / PPT)</div>
+          </div>
+          <span class="skill-level">상</span>
+        </div>
+        <div class="skill-item">
+          <div>
+            <div class="skill-name">Premiere Pro</div>
+          </div>
+          <span class="skill-level mid">중</span>
+        </div>
+        <div class="skill-item">
+          <div>
+            <div class="skill-name">Photoshop</div>
+          </div>
+          <span class="skill-level mid">중</span>
+        </div>
+        <div class="skill-item">
+          <div>
+            <div class="skill-name">After Effects</div>
+          </div>
+          <span class="skill-level mid">중</span>
+        </div>
+        <div class="skill-item">
+          <div>
+            <div class="skill-name">Gemini · Claude 등 AI 에이전트</div>
+            <div class="skill-detail">바이브 코딩 · 자동화 파이프라인 설계</div>
+          </div>
+          <span class="skill-level">상</span>
+        </div>
+        <div class="skill-item">
+          <div>
+            <div class="skill-name">Suno · Runway 등 창작 AI</div>
+            <div class="skill-detail">리서치 및 분석 활용</div>
+          </div>
+          <span class="skill-level mid">중</span>
+        </div>
+      </div>
+
+      <div class="tag-row">
+        <span class="tag">바이브 코딩</span>
+        <span class="tag">AI 자동화</span>
+        <span class="tag">Google AI Studio</span>
+        <span class="tag">데이터 시각화</span>
+        <span class="tag">ADSP</span>
+        <span class="tag">인터랙티브 저널리즘</span>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>© 2026 한동윤 · EO Korea Producer</p>
+  <a href="https://brightyoonportfolio.netlify.app/" target="_blank">포트폴리오 →</a>
+</footer>
+
+</body>
+</html>
